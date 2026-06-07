@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataOrbit — Technology Partnership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --void:    #06080F;
+  --deep:    #090D1A;
+  --surface: #0D1221;
+  --lift:    #111828;
+  --rim:     rgba(96,140,255,0.12);
+  --rim-strong: rgba(96,140,255,0.22);
+  --blue-core:#4A7CFF;
+  --blue-mid: #7BA3FF;
+  --blue-dim: rgba(74,124,255,0.18);
+  --text:     #E8EEF8;
+  --muted:    #6B7FA8;
+  --faint:    #2A3350;
+  --star:     rgba(200,218,255,0.65);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--void);
+  color:var(--text);
+  font-weight:300;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── STARFIELD ── */
+.starfield{
+  position:fixed;inset:0;z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.starfield canvas{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+}
+
+/* nebula glows */
+.nebula{
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+  filter:blur(80px);
+  z-index:0;
+}
+.nebula-1{
+  width:500px;height:400px;
+  top:-100px;right:-80px;
+  background:radial-gradient(ellipse,rgba(40,70,180,0.18) 0%,transparent 70%);
+}
+.nebula-2{
+  width:400px;height:300px;
+  bottom:20%;left:-100px;
+  background:radial-gradient(ellipse,rgba(20,50,140,0.12) 0%,transparent 70%);
+}
+.nebula-3{
+  width:300px;height:300px;
+  top:50%;right:10%;
+  background:radial-gradient(ellipse,rgba(60,100,220,0.08) 0%,transparent 70%);
+}
+
+/* everything above bg */
+nav,main,footer{position:relative;z-index:1}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:58px;
+  background:rgba(6,8,15,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--rim);
+}
+
+.nav-logo{
+  font-family:'DM Serif Display',serif;
+  font-size:20px;font-weight:400;
+  color:var(--text);text-decoration:none;
+  letter-spacing:-0.01em;
+  display:flex;align-items:center;gap:8px;
+}
+
+.logo-orbit{
+  width:24px;height:24px;
+  position:relative;flex-shrink:0;
+}
+
+.logo-orbit svg{width:100%;height:100%}
+
+.nav-links{display:none}
+@media(min-width:680px){
+  .nav-links{
+    display:flex;gap:28px;list-style:none;
+    align-items:center;
+  }
+  .nav-links a{
+    font-size:13px;font-weight:400;
+    color:var(--muted);text-decoration:none;
+    transition:color .2s;letter-spacing:0.01em;
+  }
+  .nav-links a:hover{color:var(--text)}
+}
+
+.nav-cta{
+  font-family:'Outfit',sans-serif;
+  font-size:13px;font-weight:500;
+  color:var(--text);
+  background:var(--blue-core);
+  border:none;cursor:pointer;
+  padding:9px 20px;
+  border-radius:100px;
+  text-decoration:none;
+  transition:background .2s,box-shadow .2s,transform .15s;
+  white-space:nowrap;
+}
+.nav-cta:hover{
+  background:#5d8dff;
+  box-shadow:0 0 20px rgba(74,124,255,0.35);
+  transform:translateY(-1px);
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:80px 20px 52px;
+  position:relative;
+  border-bottom:1px solid var(--rim);
+}
+
+/* hero grid lines */
+.hero-grid{
+  position:absolute;inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(74,124,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(74,124,255,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 100% 50%,black 0%,transparent 70%);
+}
+
+.hero-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:24px;
+}
+
+.pulse-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--blue-core);
+  flex-shrink:0;
+  position:relative;
+}
+.pulse-dot::after{
+  content:'';
+  position:absolute;inset:-3px;
+  border-radius:50%;
+  border:1.5px solid var(--blue-core);
+  opacity:0.4;
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:0.4}
+  50%{transform:scale(1.6);opacity:0}
+}
+
+.eyebrow-text{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--blue-mid);
+}
+
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(38px,9vw,76px);
+  font-weight:400;
+  line-height:1.07;
+  letter-spacing:-0.02em;
+  color:var(--text);
+  margin-bottom:22px;
+  max-width:620px;
+  position:relative;
+}
+
+.hero h1 em{
+  font-style:italic;
+  color:var(--blue-mid);
+}
+
+.hero-body{
+  font-size:clamp(15px,2vw,17px);
+  color:var(--muted);
+  max-width:400px;
+  margin-bottom:36px;
+  font-weight:300;
+  line-height:1.75;
+}
+
+.hero-actions{
+  display:flex;flex-direction:column;gap:12px;
+  margin-bottom:56px;
+}
+@media(min-width:400px){
+  .hero-actions{flex-direction:row;align-items:center}
+}
+
+.btn-primary{
+  font-family:'Outfit',sans-serif;
+  font-size:15px;font-weight:500;
+  color:var(--text);
+  background:var(--blue-core);
+  padding:14px 28px;
+  border-radius:100px;
+  text-decoration:none;
+  transition:background .2s,box-shadow .2s,transform .15s;
+  display:inline-block;
+  white-space:nowrap;
+}
+.btn-primary:hover{
+  background:#5d8dff;
+  box-shadow:0 0 28px rgba(74,124,255,0.4);
+  transform:translateY(-1px);
+}
+
+.btn-text{
+  font-size:14px;font-weight:400;
+  color:var(--muted);
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:color .2s;
+  white-space:nowrap;
+}
+.btn-text:hover{color:var(--text)}
+.btn-text::after{content:'→';transition:transform .2s}
+.btn-text:hover::after{transform:translateX(4px)}
+
+.hero-divider{
+  width:100%;height:1px;
+  background:var(--rim);
+  margin-bottom:28px;
+}
+
+.hero-facts{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+}
+
+.fact{padding-left:20px;border-left:1px solid var(--faint)}
+.fact:first-child{padding-left:0;border-left:none}
+
+.fact-n{
+  font-family:'DM Serif Display',serif;
+  font-size:26px;font-weight:400;
+  color:var(--text);line-height:1;
+  margin-bottom:5px;
+}
+.fact-l{
+  font-size:11px;font-weight:300;
+  color:var(--muted);line-height:1.45;
+}
+
+/* ── SHARED SECTION ── */
+.section{
+  padding:64px 20px;
+  border-bottom:1px solid var(--rim);
+  position:relative;
+}
+@media(min-width:768px){.section{padding:96px 48px}}
+
+.section-label{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:36px;
+}
+.s-idx{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.1em;color:var(--blue-core);
+}
+.s-line{width:28px;height:1px;background:var(--faint);flex-shrink:0}
+.s-name{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+.section-h{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(28px,6vw,52px);
+  font-weight:400;
+  line-height:1.1;letter-spacing:-0.02em;
+  color:var(--text);
+  margin-bottom:14px;max-width:640px;
+}
+.section-h em{font-style:italic;color:var(--blue-mid)}
+
+.section-sub{
+  font-size:15px;font-weight:300;
+  color:var(--muted);
+  max-width:460px;line-height:1.75;
+  margin-bottom:48px;
+}
+
+/* ── HOW IT WORKS ── */
+.how-bg{background:var(--deep)}
+
+.steps{display:flex;flex-direction:column;gap:1px}
+@media(min-width:640px){.steps{flex-direction:row;gap:1px}}
+
+.step{
+  flex:1;
+  background:var(--surface);
+  border:1px solid var(--rim);
+  border-radius:10px;
+  padding:32px 24px;
+  position:relative;overflow:hidden;
+  transition:border-color .2s,background .2s;
+}
+.step:hover{background:var(--lift);border-color:var(--rim-strong)}
+
+.step-glow{
+  position:absolute;top:-40px;right:-40px;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,124,255,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.step-num{
+  font-family:'DM Serif Display',serif;
+  font-size:11px;font-style:italic;
+  color:var(--blue-core);letter-spacing:0.08em;
+  margin-bottom:20px;display:block;
+}
+
+.step-title{
+  font-family:'DM Serif Display',serif;
+  font-size:19px;font-weight:400;
+  color:var(--text);margin-bottom:10px;line-height:1.2;
+}
+
+.step-text{
+  font-size:14px;font-weight:300;
+  color:var(--muted);line-height:1.7;
+}
+
+/* ── SERVICES ── */
+.services{display:flex;flex-direction:column;gap:12px}
+@media(min-width:768px){.services{flex-direction:row}}
+
+.svc{
+  flex:1;
+  background:var(--surface);
+  border:1px solid var(--rim);
+  border-radius:14px;
+  padding:36px 28px 40px;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,background .25s;
+}
+.svc:hover{background:var(--lift);border-color:var(--rim-strong)}
+
+/* cosmos accent per card */
+.svc-cosmos{
+  position:absolute;
+  top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,124,255,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.svc-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--blue-mid);
+  background:var(--blue-dim);
+  border:1px solid rgba(74,124,255,0.2);
+  padding:5px 12px;border-radius:100px;
+  margin-bottom:24px;
+}
+
+.svc-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(24px,4vw,32px);font-weight:400;
+  line-height:1.1;letter-spacing:-0.02em;
+  color:var(--text);margin-bottom:6px;
+}
+
+.svc-arabic{
+  font-size:14px;font-weight:300;
+  color:var(--muted);margin-bottom:18px;
+  font-style:italic;
+}
+
+.svc-desc{
+  font-size:14px;font-weight:300;
+  color:var(--muted);line-height:1.75;margin-bottom:28px;
+}
+
+.svc-list{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:36px}
+
+.svc-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;font-weight:300;color:var(--text);line-height:1.55;
+}
+
+.svc-bullet{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--blue-core);
+  flex-shrink:0;margin-top:8px;
+}
+
+.svc-cta{
+  font-size:14px;font-weight:500;
+  color:var(--blue-mid);text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:color .2s,gap .2s;
+}
+.svc-cta:hover{color:var(--text);gap:14px}
+
+/* ── WHY ── */
+.why-bg{background:var(--deep)}
+
+.why-grid{
+  display:grid;grid-template-columns:1fr;gap:1px;
+  background:var(--rim);
+  border:1px solid var(--rim);border-radius:12px;overflow:hidden;
+}
+@media(min-width:540px){.why-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.why-grid{grid-template-columns:1fr 1fr 1fr}}
+
+.why-card{
+  background:var(--surface);
+  padding:32px 28px;
+  transition:background .2s;
+}
+.why-card:hover{background:var(--lift)}
+
+.why-idx{
+  font-family:'DM Serif Display',serif;
+  font-size:11px;font-style:italic;
+  color:var(--faint);letter-spacing:0.08em;
+  display:block;margin-bottom:16px;
+}
+
+/* tiny orbit icon */
+.why-icon{
+  width:36px;height:36px;margin-bottom:16px;
+}
+.why-icon svg{width:100%;height:100%}
+
+.why-title{
+  font-family:'DM Serif Display',serif;
+  font-size:18px;font-weight:400;
+  color:var(--text);margin-bottom:10px;line-height:1.2;
+}
+
+.why-text{
+  font-size:13px;font-weight:300;
+  color:var(--muted);line-height:1.7;
+}
+
+/* ── CTA ── */
+.cta-section{
+  padding:64px 20px;
+  position:relative;overflow:hidden;
+  background:var(--deep);
+  border-bottom:1px solid var(--rim);
+}
+@media(min-width:768px){.cta-section{padding:96px 48px}}
+
+/* space scene behind CTA */
+.cta-space{
+  position:absolute;inset:0;
+  pointer-events:none;overflow:hidden;
+}
+
+.cta-planet{
+  position:absolute;
+  bottom:-80px;right:-60px;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#1a2d6e 0%,#080f2e 55%,#040917 100%);
+  box-shadow:0 0 80px rgba(40,80,200,0.12);
+  opacity:0.5;
+}
+
+.cta-planet::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(140deg,rgba(74,124,255,0.1) 0%,transparent 50%);
+}
+
+@media(min-width:640px){
+  .cta-planet{width:400px;height:400px;bottom:-120px;right:-80px}
+}
+
+.cta-inner{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;gap:36px;
+}
+@media(min-width:640px){
+  .cta-inner{flex-direction:row;align-items:center;justify-content:space-between}
+}
+
+.cta-overline{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--blue-core);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.cta-overline::before{
+  content:'';width:20px;height:1px;background:var(--blue-core);flex-shrink:0;
+}
+
+.cta-h{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(30px,7vw,52px);
+  font-weight:400;font-style:italic;
+  color:var(--text);line-height:1.1;
+  letter-spacing:-0.02em;margin-bottom:12px;
+}
+
+.cta-note{
+  font-size:14px;font-weight:300;
+  color:var(--muted);max-width:340px;line-height:1.7;
+}
+
+.cta-buttons{
+  display:flex;flex-direction:column;gap:12px;
+  flex-shrink:0;
+}
+@media(min-width:400px){.cta-buttons{flex-direction:row;align-items:center}}
+@media(min-width:640px){.cta-buttons{flex-direction:column;align-items:flex-start}}
+@media(min-width:800px){.cta-buttons{flex-direction:row;align-items:center}}
+
+.btn-cta-mail{
+  font-family:'Outfit',sans-serif;
+  font-size:15px;font-weight:500;
+  color:var(--text);background:var(--blue-core);
+  padding:15px 32px;border-radius:100px;
+  text-decoration:none;white-space:nowrap;
+  transition:background .2s,box-shadow .2s,transform .15s;
+  display:inline-block;
+}
+.btn-cta-mail:hover{
+  background:#5d8dff;
+  box-shadow:0 0 32px rgba(74,124,255,0.45);
+  transform:translateY(-1px);
+}
+
+.btn-cta-ghost{
+  font-size:13px;font-weight:400;
+  color:var(--muted);text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:color .2s;white-space:nowrap;
+}
+.btn-cta-ghost:hover{color:var(--text)}
+.btn-cta-ghost::after{content:'→';transition:transform .2s}
+.btn-cta-ghost:hover::after{transform:translateX(4px)}
+
+/* ── PARTNERSHIP ANNOUNCEMENT ── */
+.announce-section{
+  padding:64px 20px;
+  border-bottom:1px solid var(--rim);
+  background:var(--surface);
+  position:relative;overflow:hidden;
+}
+@media(min-width:768px){.announce-section{padding:80px 48px}}
+
+.announce-inner{
+  display:flex;flex-direction:column;gap:40px;
+  position:relative;z-index:2;
+}
+@media(min-width:860px){
+  .announce-inner{flex-direction:row;align-items:flex-start;gap:64px}
+}
+
+.announce-glow{
+  position:absolute;
+  top:-80px;right:-80px;
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,124,255,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.announce-left{flex-shrink:0;max-width:440px}
+
+.announce-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--blue-mid);
+  margin-bottom:20px;
+}
+.announce-kicker-line{
+  width:20px;height:1px;background:var(--blue-core);flex-shrink:0;
+}
+
+.announce-h{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(24px,4vw,36px);font-weight:400;
+  line-height:1.1;letter-spacing:-0.02em;
+  color:var(--text);margin-bottom:6px;
+}
+.announce-h em{font-style:italic;color:var(--blue-mid)}
+
+.announce-desc{
+  font-size:14px;font-weight:300;
+  color:var(--muted);line-height:1.75;
+}
+
+.announce-item{
+  background:var(--void);
+  padding:20px 18px;
+  transition:background .2s;
+}
+.announce-item:hover{background:var(--lift)}
+
+.announce-item-label{
+  font-size:10px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--blue-core);margin-bottom:7px;
+  display:block;
+}
+
+.announce-item-title{
+  font-family:'DM Serif Display',serif;
+  font-size:15px;font-weight:400;
+  color:var(--text);line-height:1.25;
+}
+
+/* partner two-column grid */
+.partner-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+@media(min-width:768px){
+  .partner-grid{grid-template-columns:1fr 1fr}
+}
+
+.partner-card{
+  background:var(--deep);
+  border:1px solid var(--rim);
+  border-radius:14px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:border-color .2s;
+}
+.partner-card:hover{border-color:var(--rim-strong)}
+
+.partner-card-top{
+  padding:32px 28px 28px;
+  border-bottom:1px solid var(--rim);
+}
+
+.partner-industry{
+  font-size:12px;font-weight:400;
+  letter-spacing:0.04em;
+  color:var(--muted);
+  margin-bottom:16px;
+  text-transform:uppercase;
+}
+
+.partner-scope{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--rim);
+}
+
+/* ── FOOTER ── */
+footer{
+  padding:48px 20px 36px;
+  position:relative;z-index:1;
+}
+@media(min-width:640px){footer{padding:56px 48px 40px}}
+
+.footer-top{
+  display:flex;flex-direction:column;gap:40px;
+  padding-bottom:40px;margin-bottom:36px;
+  border-bottom:1px solid var(--rim);
+}
+@media(min-width:640px){
+  .footer-top{flex-direction:row;justify-content:space-between}
+}
+
+.footer-logo{
+  font-family:'DM Serif Display',serif;
+  font-size:22px;color:var(--text);
+  margin-bottom:8px;display:flex;align-items:center;gap:8px;
+}
+
+.footer-tagline{
+  font-size:13px;font-weight:300;
+  color:var(--muted);max-width:200px;line-height:1.6;
+}
+
+.footer-cols{display:flex;gap:48px;flex-wrap:wrap}
+
+.footer-col h4{
+  font-size:10px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:14px;
+}
+
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+
+.footer-col a{
+  font-size:14px;font-weight:300;
+  color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.footer-col a:hover{color:var(--text)}
+
+.footer-bottom{
+  display:flex;flex-direction:column;gap:8px;
+}
+@media(min-width:640px){
+  .footer-bottom{flex-direction:row;justify-content:space-between;align-items:center}
+}
+
+.footer-copy{
+  font-size:12px;font-weight:300;color:var(--muted);
+}
+
+.footer-loc{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:300;color:var(--muted);
+}
+
+.loc-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--blue-core);flex-shrink:0;
+  box-shadow:0 0 8px rgba(74,124,255,0.6);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-eyebrow{animation:fadeUp .5s ease both}
+.hero h1{animation:fadeUp .5s .1s ease both}
+.hero-body{animation:fadeUp .5s .2s ease both}
+.hero-actions{animation:fadeUp .5s .3s ease both}
+.hero-divider{animation:fadeUp .5s .35s ease both}
+.hero-facts{animation:fadeUp .5s .4s ease both}
+</style>
+</head>
+<body>
+
+<!-- COSMIC BG -->
+<div class="nebula nebula-1" aria-hidden="true"></div>
+<div class="nebula nebula-2" aria-hidden="true"></div>
+<div class="nebula nebula-3" aria-hidden="true"></div>
+
+<div class="starfield" aria-hidden="true">
+  <canvas id="stars"></canvas>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-orbit">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="3" fill="#4A7CFF"/>
+        <ellipse cx="12" cy="12" rx="10" ry="4.5" stroke="#4A7CFF" stroke-width="1" stroke-opacity="0.5" fill="none"/>
+        <ellipse cx="12" cy="12" rx="10" ry="4.5" stroke="#4A7CFF" stroke-width="1" stroke-opacity="0.3" fill="none" transform="rotate(60 12 12)"/>
+      </svg>
+    </div>
+    DataOrbit
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why us</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a call</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="hero-eyebrow">
+    <span class="pulse-dot"></span>
+    <span class="eyebrow-text">Cairo · Building across MENA</span>
+  </div>
+
+  <h1>Technology that works<br><em>as hard as you do.</em></h1>
+
+  <p class="hero-body">
+    We become the technology team your business never had — building, running, and growing the software that drives your growth. No mystery, no overwhelm.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Book a free call</a>
+    <a href="#services" class="btn-text">See what we build</a>
+  </div>
+
+  <div class="hero-divider"></div>
+
+  <div class="hero-facts">
+    <div class="fact">
+      <div class="fact-n">100%</div>
+      <div class="fact-l">You own everything we build</div>
+    </div>
+    <div class="fact">
+      <div class="fact-n">Free</div>
+      <div class="fact-l">First conversation, always</div>
+    </div>
+    <div class="fact">
+      <div class="fact-n">MENA</div>
+      <div class="fact-l">Region-first focus</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIPS -->
+<section class="announce-section" id="partnership">
+  <div class="announce-glow" aria-hidden="true"></div>
+
+  <div class="section-label" style="margin-bottom:36px">
+    <span class="s-idx">—</span>
+    <span class="s-line"></span>
+    <span class="s-name">Partnerships</span>
+  </div>
+
+  <div class="partner-grid">
+
+    <!-- 3 CHEFS -->
+    <div class="partner-card">
+      <div class="partner-card-top">
+        <div class="announce-kicker">
+          <span class="announce-kicker-line"></span>
+          Digital transformation
+        </div>
+        <h2 class="announce-h">3 Chefs</h2>
+        <p class="partner-industry">Frozen food manufacturing</p>
+        <p class="announce-desc">
+          Partnering with 3 Chefs to modernize their production operations — optimizing ERP systems and streamlining how they bring fried chicken, burgers, and ready-to-eat products from factory to shelf.
+        </p>
+      </div>
+      <div class="partner-scope">
+        <div class="announce-item">
+          <span class="announce-item-label">Production</span>
+          <div class="announce-item-title">ERP System Optimization</div>
+        </div>
+        <div class="announce-item">
+          <span class="announce-item-label">Visibility</span>
+          <div class="announce-item-title">Real-time Manufacturing Dashboards</div>
+        </div>
+        <div class="announce-item">
+          <span class="announce-item-label">Operations</span>
+          <div class="announce-item-title">Supply Chain Integration</div>
+        </div>
+        <div class="announce-item">
+          <span class="announce-item-label">Compliance</span>
+          <div class="announce-item-title">Quality Control Systems</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAKAFUL AMERICA -->
+    <div class="partner-card">
+      <div class="partner-card-top">
+        <div class="announce-kicker">
+          <span class="announce-kicker-line"></span>
+          Embedded development partner
+        </div>
+        <h2 class="announce-h">Takaful America</h2>
+        <p class="partner-industry">Islamic insurance platform</p>
+        <p class="announce-desc">
+          Serving as the embedded development team for Takaful America — incubating and building their comprehensive Islamic insurance platform from the ground up, with Sharia-compliant features and a modern technology architecture.
+        </p>
+      </div>
+      <div class="partner-scope">
+        <div class="announce-item">
+          <span class="announce-item-label">Engineering</span>
+          <div class="announce-item-title">Full-stack Platform Development</div>
+        </div>
+        <div class="announce-item">
+          <span class="announce-item-label">Integration</span>
+          <div class="announce-item-title">Embedded Team Partnership</div>
+        </div>
+        <div class="announce-item">
+          <span class="announce-item-label">Finance</span>
+          <div class="announce-item-title">Islamic Finance Compliance Features</div>
+        </div>
+        <div class="announce-item">
+          <span class="announce-item-label">Infrastructure</span>
+          <div class="announce-item-title">Scalable Cloud Architecture</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-bg" id="how">
+  <div class="section-label">
+    <span class="s-idx">01</span>
+    <span class="s-line"></span>
+    <span class="s-name">How it works</span>
+  </div>
+  <h2 class="section-h">From first call<br>to <em>live product</em></h2>
+  <p class="section-sub">A simple process with no hidden steps. You know exactly what's happening at every stage.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-glow"></div>
+      <span class="step-num">Step 01</span>
+      <div class="step-title">Tell us everything</div>
+      <p class="step-text">We start with a free, open conversation — your goals, your frustrations, your big ideas. Nothing is too ambitious or half-formed.</p>
+    </div>
+    <div class="step">
+      <div class="step-glow"></div>
+      <span class="step-num">Step 02</span>
+      <div class="step-title">We map the path</div>
+      <p class="step-text">We turn your ideas into a clear, phased plan. What we build now, what comes next, what the full vision looks like. You approve everything first.</p>
+    </div>
+    <div class="step">
+      <div class="step-glow"></div>
+      <span class="step-num">Step 03</span>
+      <div class="step-title">We build it</div>
+      <p class="step-text">Our team handles the technical side. You see regular progress and always know what's being worked on — no black boxes, no surprises.</p>
+    </div>
+    <div class="step">
+      <div class="step-glow"></div>
+      <span class="step-num">Step 04</span>
+      <div class="step-title">We grow with you</div>
+      <p class="step-text">After launch we're still here. As your business grows, your technology grows too — no starting over, no explaining to someone new.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">
+    <span class="s-idx">02</span>
+    <span class="s-line"></span>
+    <span class="s-name">Our services</span>
+  </div>
+  <h2 class="section-h">Two ways we<br><em>work with you</em></h2>
+  <p class="section-sub">Whether you're a business that needs a tech team, or a school ready to run smarter — we've built something for you.</p>
+
+  <div class="services">
+
+    <div class="svc">
+      <div class="svc-cosmos"></div>
+      <div class="svc-tag">For businesses</div>
+      <h3 class="svc-title">Tech Partnership</h3>
+      <p class="svc-arabic">شراكة تقنية</p>
+      <p class="svc-desc">We become your embedded technology team — from your first digital tool to complex, growing systems. We handle the tech so you can focus on your business.</p>
+      <ul class="svc-list">
+        <li><span class="svc-bullet"></span>We help you figure out what you actually need, even when you're not sure yet</li>
+        <li><span class="svc-bullet"></span>Custom software built around how your business actually works</li>
+        <li><span class="svc-bullet"></span>Ongoing support after launch — not just a one-time handover</li>
+        <li><span class="svc-bullet"></span>Clear upfront pricing — fixed cost or by the hour, you choose</li>
+      </ul>
+      <a href="#contact" class="svc-cta">Talk to us about your business →</a>
+    </div>
+
+    <div class="svc">
+      <div class="svc-cosmos"></div>
+      <div class="svc-tag">For international schools</div>
+      <h3 class="svc-title">Itqan</h3>
+      <p class="svc-arabic">إتقان — mastery</p>
+      <p class="svc-desc">A platform built specifically for international schools in the MENA region. Student progress, staff coordination, parent updates, leadership insights — all in one place, owned entirely by your school.</p>
+      <ul class="svc-list">
+        <li><span class="svc-bullet"></span>Parents receive clear, meaningful updates — not data dumps</li>
+        <li><span class="svc-bullet"></span>Staff spend less time on paperwork, more time with students</li>
+        <li><span class="svc-bullet"></span>School leadership sees the full picture in one dashboard</li>
+        <li><span class="svc-bullet"></span>Your school's data stays with your school — always</li>
+      </ul>
+      <a href="#contact" class="svc-cta">See Itqan for your school →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section why-bg" id="why">
+  <div class="section-label">
+    <span class="s-idx">03</span>
+    <span class="s-line"></span>
+    <span class="s-name">Why DataOrbit</span>
+  </div>
+  <h2 class="section-h">We think differently<br>about <em>technology</em></h2>
+  <p class="section-sub">Most tech companies hand you a product and disappear. We do the opposite.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-idx">i.</span>
+      <h3 class="why-title">We speak your language</h3>
+      <p class="why-text">No technical jargon. We explain everything in plain terms so you always know what you're paying for and why it matters.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-idx">ii.</span>
+      <h3 class="why-title">You own everything</h3>
+      <p class="why-text">Your data, your code, your system — completely. No vendor lock-in, no subscriptions that hold your business hostage.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-idx">iii.</span>
+      <h3 class="why-title">Nothing without your go-ahead</h3>
+      <p class="why-text">Every major decision goes through you first. We never change direction or add cost without your explicit approval.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-idx">iv.</span>
+      <h3 class="why-title">Built to grow with you</h3>
+      <p class="why-text">We build today's needs with tomorrow in mind — systems that expand as your business does, without starting over.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-idx">v.</span>
+      <h3 class="why-title">Rooted in the region</h3>
+      <p class="why-text">Cairo-based, MENA-focused. We know the market, the culture, and the real challenges you face every day.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-idx">vi.</span>
+      <h3 class="why-title">Full transparency, always</h3>
+      <p class="why-text">You see the plan before we start, progress as we build, and clear delivery when we're done. No guesswork, ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-space" aria-hidden="true">
+    <div class="cta-planet"></div>
+  </div>
+  <div class="cta-inner">
+    <div>
+      <p class="cta-overline">Ready to start?</p>
+      <h2 class="cta-h">First call is<br>always free.</h2>
+      <p class="cta-note">No pitch, no pressure. A conversation about where you want to go — and whether we're the right team to get you there.</p>
+    </div>
+    <div class="cta-buttons">
+      <a href="mailto:info@dataorbitllc.com" class="btn-cta-mail">Book a call →</a>
+      <a href="https://dataorbitllc.com" class="btn-cta-ghost">Visit our website</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="logo-orbit" style="width:20px;height:20px">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3" fill="#4A7CFF"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4.5" stroke="#4A7CFF" stroke-width="1" stroke-opacity="0.5" fill="none"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4.5" stroke="#4A7CFF" stroke-width="1" stroke-opacity="0.3" fill="none" transform="rotate(60 12 12)"/>
+          </svg>
+        </div>
+        DataOrbit
+      </div>
+      <p class="footer-tagline">Your technology partner in the MENA region.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Tech Partnership</a></li>
+          <li><a href="#services">Itqan for Schools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@dataorbitllc.com">info@dataorbitllc.com</a></li>
+          <li><a href="https://dataorbitllc.com">dataorbitllc.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 DataOrbit LLC. All rights reserved.</span>
+    <div class="footer-loc">
+      <span class="loc-dot"></span>
+      <span>Cairo, Egypt</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Starfield
+(function(){
+  const c=document.getElementById('stars');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  let W,H,stars=[];
+
+  function resize(){
+    W=c.width=window.innerWidth;
+    H=c.height=window.innerHeight;
+  }
+
+  function init(){
+    resize();
+    stars=[];
+    const count=Math.floor((W*H)/6000);
+    for(let i=0;i<count;i++){
+      stars.push({
+        x:Math.random()*W,
+        y:Math.random()*H,
+        r:Math.random()*1.1+0.1,
+        a:Math.random()*0.6+0.1,
+        speed:Math.random()*0.003+0.001,
+        phase:Math.random()*Math.PI*2
+      });
+    }
+  }
+
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    t+=0.016;
+    for(const s of stars){
+      const alpha=s.a*(0.6+0.4*Math.sin(t*s.speed*60+s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(190,210,255,${alpha})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize',()=>{init()});
+  init();
+  draw();
+})();
+</script>
+</body>
+</html>
